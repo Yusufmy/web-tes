@@ -1,0 +1,82 @@
+.customer {
+  padding: 24px;
+}
+
+.customer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.customer-title {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.add-button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.customer-toolbar {
+  margin-bottom: 20px;
+}
+
+.search-input {
+  width: 280px;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.table-wrapper {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.customer-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.customer-table th,
+.customer-table td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.customer-table th {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.customer-table td {
+  font-size: 14px;
+}
+
+.edit-button,
+.delete-button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 8px;
+  font-size: 13px;
+}
+
+.edit-button {
+  background-color: #f3f4f6;
+}
+
+.delete-button {
+  background-color: #fee2e2;
+}
