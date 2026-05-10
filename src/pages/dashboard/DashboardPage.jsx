@@ -1,9 +1,41 @@
+import { useEffect, useState } from "react";
+import { getCustomers } from "../../service/api/customerApi"
+import { getProduct } from "../../service/api/productApi"
+
 import "./DashboardPage.css";
 
 function DashboardPage() {
+
+  const [customers, setCustomers] = useState([]);
+  const [isLoadingCutomers, setIsLoadingCustomers] = useState(true);
+  const [products, setProducts] = useState([]);
+  const [isLoadingProducts, setIsLoadingProducts] = useState(true);
+
+  useEffect(()=> {
+    setIsLoadingCustomers(true);
+    getCustomers().then((res)=>{
+      setCustomers(res.data["data"]); 
+    }).catch((err)=>{
+      console.error(err)
+    }).finally(()=>{
+      setIsLoadingCustomers(false);
+    })
+  },[]);
+
+  useEffect(()=> {
+    setIsLoadingProducts(true);
+    getProduct().then((res)=>{
+      setProducts(res.data["data"]);
+    }).catch((err)=>{
+      console.error(err)
+    }).finally(()=>{
+      setIsLoadingProducts(false);
+    })
+  },[]);
+
   const summary = [
-    { title: "Customers", total: 24 },
-    { title: "Products", total: 58 },
+    { title: "Customers", total: isLoadingCutomers ? "Loading..." : customers.length },
+    { title: "Products", total: isLoadingProducts ? "Loading..." : products.length },
     { title: "Sales", total: 17 },
   ];
 

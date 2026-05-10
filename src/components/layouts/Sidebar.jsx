@@ -10,7 +10,7 @@ export default function Sidebar() {
   const menus = [
     { label: "Beranda", path: "/" },
     { label: "Pelanggan", path: "/customers" },
-    { label: "Produk", path: "/products" },
+    { label: "Barang", path: "/barang" },
     { label: "Penjualan", path: "/sales" },
   ];
 
@@ -36,7 +36,7 @@ export default function Sidebar() {
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/customers" element={<CustomerPage />} />
-          <Route path="/products" element={<ProductPage />} />
+          <Route path="/barang" element={<ProductPage />} />
           <Route path="/sales" element={<SalesPage />} />
         </Routes>
       </main>
