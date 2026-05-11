@@ -170,10 +170,10 @@ function CustomerPage() {
                 Loading...
               </td>
             </tr>
-          ) :filteredCustomers.length < 0 ? 
+          ) :filteredCustomers.length === 0 ? 
           <tr>
             <td colSpan="5" style={{ textAlign: "center" }}>
-              Data belum ada
+              {search.trim() ? "Data tidak ditemukan" : "Data belum ada"}
             </td>
           </tr> :filteredCustomers.map((item) => (
             <tr key={item['ID_PELANGGAN']}>

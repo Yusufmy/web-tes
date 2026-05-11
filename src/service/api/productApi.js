@@ -9,5 +9,9 @@ export const postProduct = (data) => {
 }
 
 export const patchProduct = (id, data) => {
-    return api.patch("/barang"+id, data)
+    return api.patch("/barang/"+id, data)
+}
+
+export const deleteProduct = (id) => {
+    return api.delete("/barang/"+id)
 }

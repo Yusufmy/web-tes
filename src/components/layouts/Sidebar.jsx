@@ -1,5 +1,5 @@
 import "./Sidebar.css";
-import { Link, Routes, Route } from "react-router-dom";
+import { NavLink, Routes, Route } from "react-router-dom";
 
 import DashboardPage from "../../pages/dashboard/DashboardPage";
 import CustomerPage from "../../pages/customers/CustomerPage";
@@ -21,13 +21,15 @@ export default function Sidebar() {
 
         <nav className="sidebar-nav">
           {menus.map((menu) => (
-            <Link
+            <NavLink
               key={menu.label}
               to={menu.path}
-              className="sidebar-button"
+              className={({ isActive }) =>
+                isActive ? "sidebar-button active" : "sidebar-button"
+              }
             >
               {menu.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
       </aside>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getCustomers } from "../../service/api/customerApi"
 import { getProduct } from "../../service/api/productApi"
+import { getSales } from "../../service/api/salesApi"
 
 import "./DashboardPage.css";
 
@@ -10,6 +11,8 @@ function DashboardPage() {
   const [isLoadingCutomers, setIsLoadingCustomers] = useState(true);
   const [products, setProducts] = useState([]);
   const [isLoadingProducts, setIsLoadingProducts] = useState(true);
+  const [sales, setSales] = useState([]);
+  const [isLoadingSales, setIsLoadingSales] = useState(true);
 
   useEffect(()=> {
     setIsLoadingCustomers(true);
@@ -33,10 +36,21 @@ function DashboardPage() {
     })
   },[]);
 
+  useEffect(()=> {
+    setIsLoadingSales(true);
+    getSales().then((res)=>{
+      setSales(res.data["data"]);
+    }).catch((err)=>{
+      console.error(err)
+    }).finally(()=>{
+      setIsLoadingSales(false);
+    })
+  },[]);
+
   const summary = [
     { title: "Customers", total: isLoadingCutomers ? "Loading..." : customers.length },
     { title: "Products", total: isLoadingProducts ? "Loading..." : products.length },
-    { title: "Sales", total: 17 },
+    { title: "Sales", total: isLoadingSales ? "Loading..." : sales.length },
   ];
 
   return (

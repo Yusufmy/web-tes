@@ -19,7 +19,7 @@ export function ToastProvider({ children }) {
 
      {toast && (
         <div
-            style={{
+          style={{
             position: "fixed",
             top: "24px",
             right: "24px",
@@ -31,13 +31,14 @@ export function ToastProvider({ children }) {
             boxShadow: "0 6px 16px rgba(0,0,0,0.08)",
             fontSize: "14px",
             fontWeight: 400,
-            fontFamily: "inherit",
+            fontFamily:
+              '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
             lineHeight: "1.4",
-            }}
+          }}
         >
-            {toast.message}
+          {toast.message}
         </div>
-        )}
+      )}
     </ToastContext.Provider>
   );
 }

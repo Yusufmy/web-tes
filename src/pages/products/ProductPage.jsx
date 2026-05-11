@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getProduct, postProduct, patchProduct } from "../../service/api/productApi";
+import { getProduct, postProduct, patchProduct, deleteProduct } from "../../service/api/productApi";
 import { useToast } from "../../components/toast/ToastProvider";
 
 import "./ProductPage.css";
@@ -57,6 +57,19 @@ function ProductPage() {
     }
   };
 
+  ///EDIT PRODUTC
+  const handleEdit = (product) => {
+    setCustomer(product);
+
+    setForm({
+      NAMA: product['NAMA'],
+      KATEGORI: product['KATEGORI'],
+      HARGA: product['HARGA'],
+    });
+
+    setShowModal(true);
+  }
+
   ///GET PRODUCT
   const [ products, setProducts ] = useState([]);
   const [ isLoading, setIsLoading ] = useState(true);
@@ -80,6 +93,39 @@ function ProductPage() {
     feachProduct();
   }, []);
 
+  ///DELETE PRODUCT
+  const handleDelete = async (id) =>{
+    const confirmDelete = window.confirm("Yakin ingin menghapus produk ini?");
+
+    console.log(id);
+    if (!confirmDelete) return;
+
+    try{
+      await deleteProduct(id);
+      showToast("Berhasil menghapus");
+
+      feachProduct();
+    }catch(err){
+      console.log(err);
+      showToast("Gagal menghapus data", "error");
+    }
+  }
+
+  ///SEARCH
+  const [search, setSearch] = useState("");
+
+  
+  const filteredProducts = products.filter((item) => {
+    const keyword = search.toLowerCase();
+
+    return (
+      item['KODE']?.toLowerCase().includes(keyword) ||
+      item['NAMA']?.toLowerCase().includes(keyword) ||
+      item['KATEGORI']?.toLowerCase().includes(keyword) ||
+      String(item['HARGA'])?.toLowerCase().includes(keyword)
+    );
+  });
+
   return (
     <div id="id_product" className="products">
       <div className="products-header">
@@ -93,6 +139,8 @@ function ProductPage() {
           type="text"
           placeholder="Search barang..."
           className="search-input"
+          value={search}
+          onChange={(e)=> setSearch(e.target.value)}
         />
       </div>
 
@@ -113,19 +161,19 @@ function ProductPage() {
               <td colSpan="5" style={{ textAlign: "center" }}>
                 Loading...
               </td>
-            </tr> : products.length < 0 ? <tr>
+            </tr> : filteredProducts.length === 0 ? <tr>
               <td colSpan="5" style={{ textAlign: "center" }}>
-                Data belum ada
+                              {search.trim() ? "Data tidak ditemukan" : "Data belum ada"}
               </td>
-            </tr> : products.map((item) => (
+            </tr> : filteredProducts.map((item) => (
               <tr key={item['KODE']}>
                 <td>{item['KODE']}</td>
                 <td>{item['NAMA']}</td>
                 <td>{item['KATEGORI']}</td>
                 <td>{item['HARGA']}</td>
                 <td>
-                  <button className="edit-button">Edit</button>
-                  <button className="delete-button">Delete</button>
+                  <button className="edit-button" onClick={()=>handleEdit(item)}>Edit</button>
+                  <button className="delete-button" onClick={()=>handleDelete(item['KODE'])}>Delete</button>
                 </td>
               </tr>
             ))}
@@ -140,7 +188,7 @@ function ProductPage() {
                   className="close-button"
                   onClick={() => {
                     setShowModal(false);
-                    setEditCustomer(null);
+                    setCustomer(null);
 
                     setForm({
                       "NAMA": "",
