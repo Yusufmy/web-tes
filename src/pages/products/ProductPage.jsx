@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getProduct, postProduct, patchProduct, deleteProduct } from "../../service/api/productApi";
 import { useToast } from "../../components/toast/ToastProvider";
+import { formatCode } from "../../utils/currencyFormatter";
 
 import "./ProductPage.css";
 
@@ -167,7 +168,7 @@ function ProductPage() {
               </td>
             </tr> : filteredProducts.map((item) => (
               <tr key={item['KODE']}>
-                <td>{item['KODE']}</td>
+                <td>{formatCode(item['KODE'])}</td>
                 <td>{item['NAMA']}</td>
                 <td>{item['KATEGORI']}</td>
                 <td>{item['HARGA']}</td>

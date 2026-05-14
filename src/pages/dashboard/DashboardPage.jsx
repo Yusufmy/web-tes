@@ -48,9 +48,9 @@ function DashboardPage() {
   },[]);
 
   const summary = [
-    { title: "Customers", total: isLoadingCutomers ? "Loading..." : customers.length },
-    { title: "Products", total: isLoadingProducts ? "Loading..." : products.length },
-    { title: "Sales", total: isLoadingSales ? "Loading..." : sales.length },
+    { title: "Pelanggan", total: isLoadingCutomers ? "Loading..." : customers.length },
+    { title: "Barang", total: isLoadingProducts ? "Loading..." : products.length },
+    { title: "Penjualan", total: isLoadingSales ? "Loading..." : sales.length },
   ];
 
   return (

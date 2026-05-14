@@ -4,6 +4,7 @@ import { getItemSales } from "../../service/api/itemSalesApi";
 import { getCustomers } from "../../service/api/customerApi"
 import { getProduct } from "../../service/api/productApi"
 import { useToast } from "../../components/toast/ToastProvider";
+import { formatText, formatCode } from "../../utils/currencyFormatter";
 
 import "./SalesPage.css";
 
@@ -282,6 +283,7 @@ function SalesPage() {
               <th>ID Nota</th>
               <th>Tanggal</th>
               <th>Kode Pelanggan</th>
+              <th>Nama Pelanggan</th>
               <th>Subtotal</th>
               <th>Aksi</th>
             </tr>
@@ -302,9 +304,10 @@ function SalesPage() {
               </tr>
             ) : filteredSales.map((sale) => (
               <tr key={sale['ID_NOTA']}>
-                <td>{sale['ID_NOTA']}</td>
+                <td>{formatText(sale['ID_NOTA'])}</td>
                 <td>{sale['TGL']}</td>
-                <td>{sale['KODE_PELANGGAN']}</td>
+                <td>{formatText(sale['KODE_PELANGGAN'])}</td>
+                <td>{sale['pelanggan']['NAMA']}</td>
                 <td>{sale['SUBTOTAL']}</td>
                 <td>
                   <button
@@ -321,7 +324,7 @@ function SalesPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </div>  
 
       {/* DETAIL ITEM SALES */}
       {selectedSale && (
@@ -334,7 +337,7 @@ function SalesPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="modal-header">
-              <h2>Item Penjualan - {selectedSale['ID_NOTA']}</h2>
+              <h2>Item Penjualan - {formatText(selectedSale['ID_NOTA'])}</h2>
 
               <button
                 className="close-button"
@@ -350,9 +353,9 @@ function SalesPage() {
                   <tr>
                     <th>Nota</th>
                     <th>Kode Barang</th>
+                    <th>Nama Barang</th>
                     <th>Harga</th>
                     <th>Qty</th>
-                    <th>Aksi</th>
                   </tr>
                 </thead>
 
@@ -372,14 +375,15 @@ function SalesPage() {
                   ) : (
                     itemSales.map((item, index) => (
                       <tr key={index}>
-                        <td>{item["NOTA"]}</td>
-                        <td>{item["KODE_BARANG"]}</td>
+                        <td>{formatText(item["NOTA"])}</td>
+                        <td>{formatCode(item["KODE_BARANG"])}</td>
+                        <td>{item["barang"]["NAMA"]}</td>
                         <td>{item["barang"]?.['HARGA']}</td>
                         <td>{item["QTY"]}</td>
-                        <td>
+                        {/* <td>
                           <button className="edit-button">Edit</button>
                           <button className="delete-button">Delete</button>
-                        </td>
+                        </td> */}
                       </tr>
                     ))
                   )}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getCustomers, postCustomer, deleteCustomer, patchCustomer } from "../../service/api/customerApi";
 import { useToast } from "../../components/toast/ToastProvider";
+import { formatText } from "../../utils/currencyFormatter";
 import "./CustomerPage.css";
 
 function CustomerPage() {
@@ -177,7 +178,7 @@ function CustomerPage() {
             </td>
           </tr> :filteredCustomers.map((item) => (
             <tr key={item['ID_PELANGGAN']}>
-              <td>{item['ID_PELANGGAN']}</td>
+              <td>{formatText (item['ID_PELANGGAN'])}</td>
               <td>{item['NAMA']}</td>
               <td>{item['DOMISILI']}</td>
               <td>{item['JENIS_KELAMIN']}</td>
