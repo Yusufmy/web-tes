@@ -437,7 +437,7 @@ function SalesPage() {
                       key={customer.ID_PELANGGAN}
                       value={customer.ID_PELANGGAN}
                     >
-                      {customer.ID_PELANGGAN} - {customer.NAMA}
+                      {customer.NAMA}
                     </option>
                   ))}
                 </select>
@@ -460,7 +460,7 @@ function SalesPage() {
                           key={product.KODE}
                           value={product.KODE}
                         >
-                          {product.KODE} - {product.NAMA}
+                          {product.NAMA}
                         </option>
                       ))}
                     </select>
